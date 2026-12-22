@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REF = re.compile(r"\[(F\d{2})\]\(([^)]+)\)")
+REF = re.compile(r"\[(F\d{2,3})\]\(([^)]+)\)")
 UNCONFIRMED = "## What we could not confirm"
 
 

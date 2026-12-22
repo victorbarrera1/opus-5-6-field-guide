@@ -139,6 +139,23 @@ The model-specific prompts are for apps that call the API directly, not for Clau
 - `CLAUDE_CODE_EFFORT_LEVEL` wins over `/effort`, `--effort` and settings. [F76](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 - `max` effort lasts for the current session only, unless you set it with that variable. [F77](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 
+## 13. Coming from Opus 5.5
+
+If Opus 5.6 seems to ignore instructions right after you switch, check these first. Most of them
+change the model's behavior without returning an error.
+
+- The API default effort drops from `high` to `medium`. Set `high` to keep the level you had. [F107](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- In Claude Code, an effort level saved with `/effort` belongs to one model. A level you saved for Opus 5.5 doesn't carry over, so set it again for Opus 5.6. [F106](https://code.claude.com/docs/en/model-config#adjust-effort-level)
+- In Claude Code, a top-level `effortLevel` in `~/.claude/settings.json` is ignored for Opus 5.5 and newer models. Use `/effort` or `modelSettings` instead. [F105](https://code.claude.com/docs/en/settings-reference#effortlevel)
+- In Claude Code, `/model` with Enter changes the default for new sessions. Press `s` in the picker to try a model in this session only. [F108](https://code.claude.com/docs/en/model-config)
+- To stay on Opus 5.5 while you test, pin it by its full name, `claude-opus-5-5`. [F109](https://code.claude.com/docs/en/model-config)
+- When a conversation switches models, keep sending its full history. Reasoning from Opus 5.5 carries over to Opus 5.6. [F110](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- Keep your Opus 5.5 prompts, and change them only where you see a behavior the prompting guide describes. [F111](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
+- Expect shorter writing, and tool calls that can start before the model states a plan. The progress-update prompt in section 9 addresses the second. [F112](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- The check-ins prompt made the model follow some system prompt and tool instructions less often, so test it before you keep it. [F113](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins)
+- A decision or handoff note in a system message right after tool results can be ignored. Open it with a line that introduces it. [F114](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- If you force status messages on a schedule, such as every three tool calls, ask for progress updates instead. [F115](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+
 ## What we could not confirm
 
 These came up while writing the guide, but no official page states them, so they are left out:
