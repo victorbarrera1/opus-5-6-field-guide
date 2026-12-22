@@ -1,0 +1,482 @@
+[
+  {
+    "id": "F01",
+    "claim": "The Claude API model ID is `claude-opus-5-6` (no date suffix).",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "Model ID: `claude-opus-5-6`"
+  },
+  {
+    "id": "F02",
+    "claim": "Context window is 1M tokens and the maximum output is 128K tokens.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "Context window: 1M tokens · Max output: 128K tokens"
+  },
+  {
+    "id": "F03",
+    "claim": "Prices per million tokens: $4 input, $5 for 5-minute cache writes, $8 for 1-hour cache writes, $0.20 for cache reads, $20 output.",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "quote": "| Claude Opus 5.6 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |"
+  },
+  {
+    "id": "F04",
+    "claim": "Batch prices are $2 input and $10 output per million tokens.",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "quote": "| Claude Opus 5.6 | $2 / MTok | $10 / MTok |"
+  },
+  {
+    "id": "F05",
+    "claim": "The Message Batches API charges 50% of standard prices.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+    "quote": "All usage is charged at 50 percent of the standard API prices."
+  },
+  {
+    "id": "F06",
+    "claim": "Adaptive thinking is always on; effort controls how deep it goes.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "is always on, and you control its depth with"
+  },
+  {
+    "id": "F07",
+    "claim": "The default effort is `medium`. Set it explicitly and test other levels on your own tasks.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "**Start with `medium`, the default.** Set it explicitly, and then test other levels on your own tasks."
+  },
+  {
+    "id": "F08",
+    "claim": "Use `low` where quality holds, and a higher level only where the quality gain is worth the cost.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "Use `low` where quality holds. Use a higher level where the gain in quality is worth the cost."
+  },
+  {
+    "id": "F09",
+    "claim": "`thinking: {\"type\": \"disabled\"}` returns a 400 error at every effort level; omit `thinking` instead.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "Sending `thinking: {\"type\": \"disabled\"}`"
+  },
+  {
+    "id": "F10",
+    "claim": "Omit `thinking` or set its type to `adaptive`; budgets and other thinking types are rejected.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Omit `thinking` (csharp, go: `Thinking`) or set its type to `\"adaptive\"`."
+  },
+  {
+    "id": "F11",
+    "claim": "Set `max_tokens` to 128,000 for agentic coding, and start at 64,000 for other work at `xhigh` or `max`.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "For agentic coding, set the limit to 128,000 tokens, the model’s maximum. For other work at `xhigh` or `max` effort, start at 64,000."
+  },
+  {
+    "id": "F12",
+    "claim": "Thinking counts toward `max_tokens` even when its text is not returned.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "Thinking counts toward `max_tokens`"
+  },
+  {
+    "id": "F13",
+    "claim": "With limits this large, stream the response.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels",
+    "quote": "With limits this large, [stream the response]"
+  },
+  {
+    "id": "F14",
+    "claim": "Only `tool_choice` types `auto` (the default) and `none` are accepted; forced `any`/`tool` returns a 400.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "type `auto` (the default) or `none`."
+  },
+  {
+    "id": "F15",
+    "claim": "Omit `temperature`, `top_p` and `top_k`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Omit [`temperature`, `top_p`, and `top_k`]"
+  },
+  {
+    "id": "F16",
+    "claim": "Do not end `messages` with a prefilled assistant turn.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "with a prefilled assistant turn."
+  },
+  {
+    "id": "F17",
+    "claim": "Computer use needs the `computer_toolset_20260801` toolset; `computer_20251124` returns a 400, also on Amazon Bedrock.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements",
+    "quote": "Declare the `computer_toolset_20260801` toolset, not an earlier tool version."
+  },
+  {
+    "id": "F18",
+    "claim": "The model requires 30-day data retention unless the organization is eligible for zero data retention.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention."
+  },
+  {
+    "id": "F19",
+    "claim": "When thinking blocks are sent back, editing earlier turns returns a 400 by default. Dropping an empty thinking block or changing an MCP server's tool list also fails the check.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns",
+    "quote": "Leaving an empty thinking block out of the history can fail the check, and so can a change in an MCP server’s tool list."
+  },
+  {
+    "id": "F20",
+    "claim": "Change the system prompt only in new conversations; mid-conversation, add instructions in a new message.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Change your system prompt in new conversations only."
+  },
+  {
+    "id": "F21",
+    "claim": "Structured outputs and strict tools can end with `stop_reason: \"schema_enforcement_failed\"` (HTTP 200). Discard that output and retry a limited number of times.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "**Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status."
+  },
+  {
+    "id": "F22",
+    "claim": "Use JSON output only at `end_turn`, and run tool calls only at `tool_use`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "**Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`."
+  },
+  {
+    "id": "F23",
+    "claim": "Read JSON output from the last `text` block.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "**Read a JSON output from the last `text` block:** An earlier block can hold unfinished JSON."
+  },
+  {
+    "id": "F24",
+    "claim": "With a schema, allow about twice the output you expect in `max_tokens`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "Allow about twice the output that you expect, including thinking."
+  },
+  {
+    "id": "F25",
+    "claim": "Non-standard schema keywords such as `nullable` return a 400; use `anyOf` with `{\"type\": \"null\"}` instead.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-keywords",
+    "quote": "replace `nullable` with an `anyOf` that lists the original schema and `{\"type\": \"null\"}`"
+  },
+  {
+    "id": "F26",
+    "claim": "A request can carry 256 strict tools (20 on earlier models).",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-keywords",
+    "quote": "A request can have 256 strict tools instead of 20"
+  },
+  {
+    "id": "F27",
+    "claim": "MCP connector server names should be short ASCII letters, digits, hyphens and underscores; names such as `localhost:8080` return a 400.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#mcp-server-names",
+    "quote": "Short names made of ASCII letters, digits, hyphens, and underscores need no change."
+  },
+  {
+    "id": "F28",
+    "claim": "Fast mode for this model is listed only on Claude Models on Google Cloud; elsewhere `speed: \"fast\"` can return an error.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode",
+    "quote": "For Claude Opus 5.6, it’s available on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed)."
+  },
+  {
+    "id": "F29",
+    "claim": "The `output-300k-2026-03-24` batch beta has no effect; keep batch `max_tokens` within 128K.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#extended-batch-output",
+    "quote": "The header has no effect on Claude Opus 5.6"
+  },
+  {
+    "id": "F30",
+    "claim": "With `display: \"summarized\"`, each thinking summary arrives after its reasoning ends, not while it streams.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "Claude Opus 5.6 returns each summary after the reasoning ends"
+  },
+  {
+    "id": "F31",
+    "claim": "The API sends an empty `thinking_delta` about once a second while the model thinks; reset idle timeouts on any event.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "If your client has an idle timeout, reset it on any event."
+  },
+  {
+    "id": "F32",
+    "claim": "`display: \"titles\"` (beta) streams short titles of what the model is working on.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "With `display: \"titles\"`, Claude Opus 5.6 can stream short titles"
+  },
+  {
+    "id": "F33",
+    "claim": "Its thinking blocks don't carry over to other models; keep sending the full history so it can read them if you switch back.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "Claude Opus 5.6’s blocks don’t carry over, so the API drops them from requests to other models."
+  },
+  {
+    "id": "F34",
+    "claim": "Its thinking blocks work only in the account that produced them or a linked one.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "Claude Opus 5.6’s blocks work only in the"
+  },
+  {
+    "id": "F35",
+    "claim": "For compaction, set `max_tokens` to at least 16,000 (64,000 at `xhigh` or `max`), or the summary can come back cut off or missing.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#compaction-summaries",
+    "quote": "Set the limit to at least 16,000. At `xhigh` or `max` effort, set it to at least 64,000"
+  },
+  {
+    "id": "F36",
+    "claim": "Context editing clears old tool results without warning the model first; make sure the agent saves what it needs.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "Claude Opus 5.5 gets a warning first. Claude Opus 5.6 doesn’t"
+  },
+  {
+    "id": "F37",
+    "claim": "It calls server and client tools together more often; reply to those responses with only `tool_result` blocks.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#recommended-changes",
+    "quote": "Reply to those responses with only `tool_result` blocks, or the request returns a 400 error."
+  },
+  {
+    "id": "F38",
+    "claim": "The focused-research prompt cut cost by 10–33% on document and research tasks in Anthropic's testing.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#keep-research-focused",
+    "quote": "this text reduced needless research and cut cost by 10–33 percent on document and research tasks"
+  },
+  {
+    "id": "F39",
+    "claim": "The focused-research prompt is not recommended for coding.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#keep-research-focused",
+    "quote": "The text isn’t recommended for coding."
+  },
+  {
+    "id": "F40",
+    "claim": "The progress-update prompt made the model share its plan first, for about 10% more output tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#user-facing-progress-updates",
+    "quote": "the model then reliably shared its plan first and used about 10 percent more output tokens"
+  },
+  {
+    "id": "F41",
+    "claim": "To show longer progress updates, send `display: \"updates\"` with the `thinking-display-updates-2026-08-18` beta.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#user-facing-progress-updates",
+    "quote": "Send `thinking: {\"type\": \"adaptive\", \"display\": \"updates\"}` with the `thinking-display-updates-2026-08-18` beta."
+  },
+  {
+    "id": "F42",
+    "claim": "The check-in prompt reduced unnecessary check-ins with little change in cost, but test it on tasks where the model should stop.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "the sample text reduced unnecessary check-ins with little change in cost"
+  },
+  {
+    "id": "F43",
+    "claim": "A prompt is not a guarantee; enforce must-hold rules in your application too.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "A prompt isn’t a guarantee, so if a rule must always hold, also enforce it in your application."
+  },
+  {
+    "id": "F44",
+    "claim": "Send the slow-commands reminder as a system message when a command takes over 15 seconds, at most once a minute, and leave each one in the history.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#slow-commands",
+    "quote": "Send it whenever a command takes longer than 15 seconds, up to once per minute. Leave each reminder in the conversation history."
+  },
+  {
+    "id": "F45",
+    "claim": "The slow-commands reminder cut average time by about 15% with similar quality (about 8% if put in the system prompt instead).",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#slow-commands",
+    "quote": "this reminder cut average time by about 15 percent with similar quality"
+  },
+  {
+    "id": "F46",
+    "claim": "If commands outlast the 5-minute cache, the 1-hour cache cut cost by about 20–25% in Anthropic's testing.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#cache-for-long-commands",
+    "quote": "the 1-hour cache cut the cost of tasks with long commands by about 20–25 percent"
+  },
+  {
+    "id": "F47",
+    "claim": "The full-detail prompt makes legal and research answers 25–35% longer and 15–25% more expensive; don't add it by default.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#full-detail-in-written-work",
+    "quote": "It also made responses to legal and research tasks 25–35 percent longer and 15–25 percent more expensive, so don’t add it by default."
+  },
+  {
+    "id": "F48",
+    "claim": "Remove outdated style rules, such as dropping grammar for brevity.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#writing-style",
+    "quote": "remove outdated style rules from your system prompt, such as rules that tell the model to drop grammar for brevity"
+  },
+  {
+    "id": "F49",
+    "claim": "Use the word-limit prompt only when the limit is strict.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#word-limits",
+    "quote": "Add this text to your system prompt only if your limit is strict:"
+  },
+  {
+    "id": "F50",
+    "claim": "Asked for only a number at `low` or `medium`, it occasionally skips steps; the calculation prompt significantly reduced errors.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#quick-calculations",
+    "quote": "When you ask for only a number at `low` or `medium` effort, Claude Opus 5.6 occasionally skips steps and miscalculates."
+  },
+  {
+    "id": "F51",
+    "claim": "The bullet-indent prompt stopped lists from splitting.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#blocks-in-bulleted-lists",
+    "quote": "In Anthropic’s testing, this text stopped the lists from splitting."
+  },
+  {
+    "id": "F52",
+    "claim": "\"Make visuals look better.\" in the user message improves most visuals, for about 15–40% more output tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#visual-quality",
+    "quote": "It also used about 15–40 percent more output tokens and made requests take considerably longer."
+  },
+  {
+    "id": "F53",
+    "claim": "The API adds a note with the model's writing speed to the system prompt; time estimates usually assume the model does the work.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "The API adds a short note to the system prompt that tells Claude Opus 5.6 its approximate writing speed."
+  },
+  {
+    "id": "F54",
+    "claim": "A safety classifier stop is a normal response with `stop_reason: \"refusal\"`; `stop_details.category` names it (for example `bio`, `cyber`, `cryptanalysis`, `frontier_llm`, `reasoning_extraction`).",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#safeguard-refusals",
+    "quote": "When a safety classifier stops Claude Opus 5.6, you get a normal response with `stop_reason: \"refusal\"`."
+  },
+  {
+    "id": "F55",
+    "claim": "After a classifier stop, send the documented note in a `user` message so the model doesn't call the refusal a mistake.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#after-a-classifier-stop",
+    "quote": "To reduce such remarks, send this note in a `user` message after the stopped response:"
+  },
+  {
+    "id": "F56",
+    "claim": "Server-side fallback (beta) can retry on Opus 5.5, Opus 5 or Opus 4.8, but never retries `general_harms` or `reasoning_extraction` refusals.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+    "quote": "Server-side fallback never retries a `\"general_harms\"` or `\"reasoning_extraction\"` refusal."
+  },
+  {
+    "id": "F57",
+    "claim": "Lower effort tends to make fewer, combined tool calls with less preamble.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-tool-use",
+    "quote": "Combine multiple operations into fewer tool calls"
+  },
+  {
+    "id": "F58",
+    "claim": "Per-message effort keeps the prompt cache; changing top-level effort between requests can invalidate it.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort#change-effort-mid-conversation",
+    "quote": "A per-message effort change keeps the prompt cache. A new top-level value on the next request can invalidate all or part of the prompt cache."
+  },
+  {
+    "id": "F59",
+    "claim": "The cache prefix order is `tools` → `system` → `messages`; a change at one level invalidates it and everything after.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "Changes at each level invalidate that level and all subsequent levels."
+  },
+  {
+    "id": "F60",
+    "claim": "The minimum cacheable prompt is 512 tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5<br />"
+  },
+  {
+    "id": "F61",
+    "claim": "A request can define up to 4 cache breakpoints.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "You can define up to 4 cache breakpoints"
+  },
+  {
+    "id": "F62",
+    "claim": "5-minute cache writes cost 1.25x base input, 1-hour writes cost 2x.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "Cache write tokens with a 1-hour TTL are 2 times the base input tokens price."
+  },
+  {
+    "id": "F63",
+    "claim": "Cache reads cost 0.05x base input.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "quote": "Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price."
+  },
+  {
+    "id": "F64",
+    "claim": "A mid-conversation `{\"role\": \"system\"}` message adds instructions without breaking the cached prefix.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+    "quote": "The cached prefix stays the same, so the next request still reads it from cache"
+  },
+  {
+    "id": "F65",
+    "claim": "Return one `tool_result` per `tool_use`, all together in the next user message, before any text.",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+    "quote": "return one `tool_result` for each `tool_use` block, all together in the next user message"
+  },
+  {
+    "id": "F66",
+    "claim": "A separate user message per tool result teaches the model to avoid parallel calls.",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use#troubleshooting",
+    "quote": "**Wrong:** a separate user message for each tool result"
+  },
+  {
+    "id": "F67",
+    "claim": "Task budgets (beta) accept a minimum `total` of 20,000 tokens.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+    "quote": "is **20,000 tokens** on every"
+  },
+  {
+    "id": "F68",
+    "claim": "With tools, the API adds a 285-token tool-use system prompt.",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "quote": "| Claude Opus 5.6 | 285 tokens |  |"
+  },
+  {
+    "id": "F69",
+    "claim": "A response that fills the context window stops with `model_context_window_exceeded`; handle that stop reason.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "A response that fills the context window stops with `model_context_window_exceeded`."
+  },
+  {
+    "id": "F70",
+    "claim": "Reliable knowledge cutoff is October 2026.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "| Reliable knowledge cutoff | Oct 2026 |"
+  },
+  {
+    "id": "F71",
+    "claim": "On Microsoft Foundry it needs the Hosted on Anthropic option; on Amazon Bedrock the ID is `global.anthropic.claude-opus-5-6` on `bedrock-runtime`.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "quote": "On Microsoft Foundry, Claude Opus 5.6 requires the **Hosted on Anthropic**"
+  },
+  {
+    "id": "F72",
+    "claim": "Anthropic recommends starting with this model for most workloads, then trying lower effort or a cheaper model and comparing cost per completed task.",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "quote": "Start with Claude Opus 5.6 for most workloads."
+  },
+  {
+    "id": "F73",
+    "claim": "The model-specific prompts are for applications that call the API directly, not for Claude Code.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Claude Code builds its own requests and prompts, so you don’t need to add this page’s prompts to Claude Code itself."
+  },
+  {
+    "id": "F74",
+    "claim": "Use Claude Code v2.1.354 or later with this model.",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "quote": "Use Claude Code v2.1.354 or later with Opus 5.6 and Sonnet 5.6."
+  },
+  {
+    "id": "F75",
+    "claim": "In Claude Code it is the default Opus for Pro, Max, Ultra, Team and API users (Enterprise organizations must allow it).",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "quote": "| Pro, Max, Ultra, Team, and Anthropic API | Opus 5.6 |"
+  },
+  {
+    "id": "F76",
+    "claim": "In Claude Code, the `CLAUDE_CODE_EFFORT_LEVEL` variable wins over `/effort`, `--effort` and settings.",
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "quote": "1. The [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/en/env-vars#variables) environment variable"
+  },
+  {
+    "id": "F77",
+    "claim": "In Claude Code, `max` effort applies to the current session only unless set with `CLAUDE_CODE_EFFORT_LEVEL`.",
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "quote": "Unless you set it through the `CLAUDE_CODE_EFFORT_LEVEL` environment variable, Claude Code applies `max` to the current session only."
+  },
+  {
+    "id": "F78",
+    "claim": "Retry 429 and 529 errors that can come back while a JSON schema compiles.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "**Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema]"
+  },
+  {
+    "id": "F79",
+    "claim": "With structured outputs on a stream, allow up to 30 seconds between events.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#schema-checks",
+    "quote": "**Raise short idle timeouts:** Output arrives in larger pieces, with up to 30 seconds between events."
+  },
+  {
+    "id": "F80",
+    "claim": "When mixing TTLs, 1-hour entries must come before 5-minute entries.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration",
+    "quote": "Cache entries with longer TTL must appear before shorter TTLs"
+  }
+]
