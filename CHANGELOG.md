@@ -4,9 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-22
 
 ### Added
 
-- The guide, its facts and the two checkers.
+- `GUIDE.md`: a field guide to Claude Opus 5.6 in twelve sections, where every bullet cites a fact.
+- `facts.json` and `SOURCES.md`: 80 facts from Anthropic's documentation, each with its page and exact quote.
+- `tools/check_guide.py`: fails when a bullet has no source or cites the wrong page.
+- `tools/verify_sources.py`: fetches each page and checks that every quote is still there.
+- Issue and pull request templates, and a CI workflow that runs only when started by hand.
 
