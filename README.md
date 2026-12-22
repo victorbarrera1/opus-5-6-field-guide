@@ -1,6 +1,6 @@
 # opus-5-6-field-guide
 
-![Facts](https://img.shields.io/badge/facts-80%20sourced-blue)
+![Facts](https://img.shields.io/badge/facts-91%20sourced-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **How to use Claude Opus 5.6 well, with a source for every line.**
@@ -16,8 +16,8 @@ quote from that page, so anyone can check it.
 
 | File | What it is |
 | ---- | ---------- |
-| [GUIDE.md](GUIDE.md) | The guide: effort, `max_tokens`, requests that return a 400, structured outputs, tools, caching, long-running agents, prompts, refusals, platforms and Claude Code |
-| [SOURCES.md](SOURCES.md) | All 80 facts with their pages |
+| [GUIDE.md](GUIDE.md) | The guide: effort, `max_tokens`, requests that return a 400, structured outputs, tools, caching, long-running agents, prompts, refusals, platforms, Claude Code and moving from Opus 5.5 |
+| [SOURCES.md](SOURCES.md) | All 91 facts with their pages |
 | `facts.json` | Each fact with its URL and the exact quote from the page |
 | `tools/check_guide.py` | Fails if a bullet has no source, cites an unknown fact, or links to the wrong page |
 | `tools/verify_sources.py` | Fetches every page and checks that each quote is still there |
@@ -36,6 +36,19 @@ quote from that page, so anyone can check it.
 10. Add the model-specific prompts only when you see the behavior they fix.
 
 The sources for each point are in [GUIDE.md](GUIDE.md).
+
+## Switched from Opus 5.5 and it stopped following instructions?
+
+Start with [section 13](GUIDE.md#13-coming-from-opus-55). Most of what changes returns no error:
+
+- The API default effort drops from `high` to `medium`.
+- In Claude Code, the effort you saved for Opus 5.5 stays with Opus 5.5, and a top-level
+  `effortLevel` in `~/.claude/settings.json` is ignored for Opus 5.5 and newer. Run `/effort`
+  again on Opus 5.6.
+- `/model` with Enter changes your default for new sessions. Press `s` to try a model in the
+  current session only.
+- Anthropic's advice is to keep your Opus 5.5 prompts and change them only where you see a
+  behavior its prompting guide describes.
 
 ## Check it yourself
 
