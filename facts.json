@@ -544,5 +544,59 @@
     "claim": "Instead of forcing status messages on a schedule, prompt for progress updates.",
     "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
     "quote": "If you force status messages on a schedule, such as after every three tool calls,"
+  },
+  {
+    "id": "F117",
+    "claim": "Claude Code 2.1.354 starts Opus 5.6 at medium effort; a level or auto-compact window saved for Opus 5.5 doesn't carry over.",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "quote": "Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over. Set it again with `/effort` or `/autocompact`"
+  },
+  {
+    "id": "F118",
+    "claim": "Claude Code 2.1.354 moved Opus 5.5 picks saved to your account to Opus 5.6; `/model claude-opus-5-5` goes back.",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "quote": "Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use `/model claude-opus-5-5`"
+  },
+  {
+    "id": "F119",
+    "claim": "Claude Code 2.1.354 updated the `/claude-api` skill with migration and prompting guidance for Opus 5.6.",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "quote": "Updated the `/claude-api` skill for Opus 5.6 and Sonnet 5.6, with migration and prompting guidance"
+  },
+  {
+    "id": "F120",
+    "claim": "CLAUDE.md is context, not enforced configuration; use a PreToolUse hook to block an action, and keep instructions specific and concise.",
+    "url": "https://code.claude.com/docs/en/memory",
+    "quote": "They aren't enforced configuration. To block an action regardless of what Claude decides, use a [PreToolUse hook](https://code.claude.com/docs/en/hooks-guide.md) instead. The more specific and concise your instructions, the more consistently Claude follows them."
+  },
+  {
+    "id": "F121",
+    "claim": "Keep each CLAUDE.md under 200 lines; longer files reduce adherence.",
+    "url": "https://code.claude.com/docs/en/memory",
+    "quote": "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
+  },
+  {
+    "id": "F122",
+    "claim": "Move multi-step procedures, or entries for one part of the codebase, out of CLAUDE.md into a skill or a path-scoped rule.",
+    "url": "https://code.claude.com/docs/en/memory",
+    "quote": "If an entry is a multi-step procedure or only matters for one part of the codebase, move it to a [skill](https://code.claude.com/docs/en/skills.md) or a [path-scoped rule](#organize-rules-with-claude/rules/) instead."
+  },
+  {
+    "id": "F123",
+    "claim": "Personal skills live in `~/.claude/skills/<skill-name>/SKILL.md` and apply to all your projects on that machine.",
+    "url": "https://code.claude.com/docs/en/skills",
+    "quote": "| Personal | `~/.claude/skills/<skill-name>/SKILL.md` | All your projects on this machine"
+  },
+  {
+    "id": "F124",
+    "claim": "Prefer effort to wording: effort levels are calibrated, and prompts are sensitive to exact words.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices",
+    "quote": "Effort levels are calibrated, and prompts are sensitive to exact words."
+  },
+  {
+    "id": "F125",
+    "claim": "Thinking per request tends to drop as a conversation grows, so steer a late, hard turn from the prompt.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices",
+    "quote": "Thinking for each request tends to drop as a conversation grows, so steer a late, hard turn from the prompt."
   }
 ]

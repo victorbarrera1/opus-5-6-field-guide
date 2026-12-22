@@ -1,6 +1,6 @@
 # opus-5-6-field-guide
 
-![Facts](https://img.shields.io/badge/facts-91%20sourced-blue)
+![Facts](https://img.shields.io/badge/facts-100%20sourced-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **How to use Claude Opus 5.6 well, with a source for every line.**
@@ -17,8 +17,9 @@ quote from that page, so anyone can check it.
 | File | What it is |
 | ---- | ---------- |
 | [GUIDE.md](GUIDE.md) | The guide: effort, `max_tokens`, requests that return a 400, structured outputs, tools, caching, long-running agents, prompts, refusals, platforms, Claude Code and moving from Opus 5.5 |
-| [SOURCES.md](SOURCES.md) | All 91 facts with their pages |
+| [SOURCES.md](SOURCES.md) | All 100 facts with their pages |
 | `facts.json` | Each fact with its URL and the exact quote from the page |
+| [claude-code/](claude-code/) | A setup prompt to paste into Claude Code, a CLAUDE.md checklist and four skills |
 | `tools/check_guide.py` | Fails if a bullet has no source, cites an unknown fact, or links to the wrong page |
 | `tools/verify_sources.py` | Fetches every page and checks that each quote is still there |
 
@@ -49,6 +50,20 @@ Start with [section 13](GUIDE.md#13-coming-from-opus-55). Most of what changes r
   current session only.
 - Anthropic's advice is to keep your Opus 5.5 prompts and change them only where you see a
   behavior its prompting guide describes.
+
+## Use Claude Code? Paste this
+
+Copy one of the prompts in [claude-code/setup-prompt.md](claude-code/setup-prompt.md) into Claude
+Code. It reads every file first and tells you if anything looks unsafe, checks that you run
+version 2.1.354 or later, tells you which effort Opus 5.6 will use, reviews your CLAUDE.md
+without changing it until you say yes, and installs four skills:
+
+| Command | What it does |
+| ------- | ------------ |
+| `/opus56-check` | Checks your version, model and saved effort for Opus 5.6. Read-only. |
+| `/opus56-claudemd` | Reviews a CLAUDE.md against Anthropic's guidance and shows each change next to your text. |
+| `/opus56-api-review` | Finds Claude API settings that return a 400 or behave differently on Opus 5.6. |
+| `/opus56-prompts` | Matches a behavior in an API app to one of Anthropic's documented prompts. |
 
 ## Check it yourself
 

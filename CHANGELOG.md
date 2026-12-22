@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-22
+
+### Added
+
+- `claude-code/`: a setup prompt for Claude Code in English and Spanish, a CLAUDE.md checklist with sources, and four skills (`/opus56-check`, `/opus56-claudemd`, `/opus56-api-review`, `/opus56-prompts`).
+- Nine facts (F117 to F125) on Claude Code 2.1.354, CLAUDE.md, skills and steering thinking, cited in sections 12 and 13.
+- Tests for the skills' frontmatter, the kit's links and the setup prompt.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

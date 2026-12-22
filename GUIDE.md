@@ -138,6 +138,13 @@ The model-specific prompts are for apps that call the API directly, not for Clau
 - It is the default Opus for Pro, Max, Ultra, Team and API users. Enterprise organizations must allow it. [F75](https://code.claude.com/docs/en/model-config)
 - `CLAUDE_CODE_EFFORT_LEVEL` wins over `/effort`, `--effort` and settings. [F76](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 - `max` effort lasts for the current session only, unless you set it with that variable. [F77](https://code.claude.com/docs/en/model-config#adjust-effort-level)
+- Version 2.1.354 starts Opus 5.6 at `medium`. A level or auto-compact window you saved for Opus 5.5 doesn't carry over, so set it again with `/effort` or `/autocompact`. [F117](https://code.claude.com/docs/en/changelog)
+- The same version moved Opus 5.5 picks saved to your account to Opus 5.6. `/model claude-opus-5-5` takes you back. [F118](https://code.claude.com/docs/en/changelog)
+- It also updated the built-in `/claude-api` skill with migration and prompting guidance for Opus 5.6. [F119](https://code.claude.com/docs/en/changelog)
+- CLAUDE.md is context, not enforced configuration. Keep instructions specific and concise, and use a PreToolUse hook for anything that must always hold. [F120](https://code.claude.com/docs/en/memory)
+- Keep each CLAUDE.md under 200 lines. Longer files reduce adherence. [F121](https://code.claude.com/docs/en/memory)
+- Move multi-step procedures, and rules for one part of the codebase, into a skill or a path-scoped rule. [F122](https://code.claude.com/docs/en/memory)
+- Personal skills live in `~/.claude/skills/<skill-name>/SKILL.md` and work in all your projects on that machine. [F123](https://code.claude.com/docs/en/skills)
 
 ## 13. Coming from Opus 5.5
 
@@ -155,6 +162,8 @@ change the model's behavior without returning an error.
 - The check-ins prompt made the model follow some system prompt and tool instructions less often, so test it before you keep it. [F113](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins)
 - A decision or handoff note in a system message right after tool results can be ignored. Open it with a line that introduces it. [F114](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
 - If you force status messages on a schedule, such as every three tool calls, ask for progress updates instead. [F115](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- Prefer effort to wording when the model thinks too little. Effort levels are calibrated, and prompts are sensitive to exact words. [F124](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices)
+- Thinking per request tends to drop as a conversation grows, which matters when you switch models deep into a project. Steer a late, hard turn from the prompt. [F125](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices)
 
 ## What we could not confirm
 
