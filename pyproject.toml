@@ -1,0 +1,12 @@
+[project]
+name = "opus-5-6-field-guide"
+version = "0.1.0"
+description = "A field guide to Claude Opus 5.6 where every claim cites Anthropic's documentation."
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
