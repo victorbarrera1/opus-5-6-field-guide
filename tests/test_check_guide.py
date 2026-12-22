@@ -37,3 +37,9 @@ def test_unconfirmed_section_needs_no_source():
 def test_real_guide_is_clean():
     facts = json.loads((ROOT / "facts.json").read_text(encoding="utf-8"))
     assert check((ROOT / "GUIDE.md").read_text(encoding="utf-8"), facts) == []
+
+
+def test_three_digit_fact_ids_are_checked():
+    facts = [{"id": "F105", "url": "https://code.claude.com/docs/en/b"}]
+    assert check("- A [F105](https://code.claude.com/docs/en/b)", facts) == []
+    assert any("links to" in p for p in check("- A [F105](https://x)", facts))

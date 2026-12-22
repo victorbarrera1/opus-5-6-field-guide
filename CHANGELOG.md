@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- Section 13 of `GUIDE.md`, for people moving from Opus 5.5: default effort, effort saved per model in Claude Code, switching models, and prompts. It cites 11 new facts (F105 to F115).
+
+### Fixed
+
+- `tools/check_guide.py` now reads fact IDs with three digits.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

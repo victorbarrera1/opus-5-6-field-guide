@@ -478,5 +478,71 @@
     "claim": "When mixing TTLs, 1-hour entries must come before 5-minute entries.",
     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration",
     "quote": "Cache entries with longer TTL must appear before shorter TTLs"
+  },
+  {
+    "id": "F105",
+    "claim": "In the user settings file `~/.claude/settings.json`, Claude Code ignores a top-level `effortLevel` for Opus 5.5 and newer models.",
+    "url": "https://code.claude.com/docs/en/settings-reference#effortlevel",
+    "quote": "In your user settings file, `~/.claude/settings.json`, Claude Code ignores this key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models."
+  },
+  {
+    "id": "F106",
+    "claim": "Claude Code saves the effort level per model under `modelSettings`, so each model keeps its own level.",
+    "url": "https://code.claude.com/docs/en/model-config#adjust-effort-level",
+    "quote": "key in your user settings, so each model keeps its own saved level."
+  },
+  {
+    "id": "F107",
+    "claim": "Coming from Opus 5.5, the default effort drops from `high` to `medium`; set `high` to keep the level you had.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "The default drops from `high` to `medium`, so a request that omits"
+  },
+  {
+    "id": "F108",
+    "claim": "In Claude Code, `/model` saves the choice as the default for new sessions; `s` in the picker switches for this session only.",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "quote": "`s`: switch model for this session only and leave your default unchanged."
+  },
+  {
+    "id": "F109",
+    "claim": "To stay on one model version in Claude Code, use its full name, such as `claude-opus-5-5`.",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "quote": "To pin a model version, use its full name, such as `claude-opus-5-5`"
+  },
+  {
+    "id": "F110",
+    "claim": "When a conversation switches models, keep sending its full history; reasoning carries over from Opus 5.5 to Opus 5.6.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "Reasoning carries over from Claude Opus 5.5, Claude Sonnet 5.6, Claude Haiku 5.5, and earlier models in those classes."
+  },
+  {
+    "id": "F111",
+    "claim": "Keep the prompts you run on Opus 5.5 and change them only where you see a behavior the guide describes.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6",
+    "quote": "Keep the prompts you run on Claude Opus 5.5, and change them only where you see a behavior that this guide describes."
+  },
+  {
+    "id": "F112",
+    "claim": "Compared with Opus 5.5 it writes more concisely and can start calling tools before it states a plan.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "It can also start calling tools before it states a plan."
+  },
+  {
+    "id": "F113",
+    "claim": "The check-ins prompt made the model less likely to follow some system prompt and tool instructions.",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#unnecessary-check-ins",
+    "quote": "It also made the model less likely to follow some system prompt and tool instructions"
+  },
+  {
+    "id": "F114",
+    "claim": "In a system message right after tool results, the model might ignore a decision or handoff note unless a line introduces it.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "In a system message right after tool results, the model might ignore text such as a decision or a handoff note."
+  },
+  {
+    "id": "F115",
+    "claim": "Instead of forcing status messages on a schedule, prompt for progress updates.",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "quote": "If you force status messages on a schedule, such as after every three tool calls,"
   }
 ]
