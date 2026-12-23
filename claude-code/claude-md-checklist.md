@@ -20,6 +20,10 @@ nothing until you say yes.
 - **Rules that must always hold.** CLAUDE.md is context, not enforced configuration. To block an
   action whatever Claude decides, use a PreToolUse hook.
   ([source](https://code.claude.com/docs/en/memory))
+- **Rules that get lost mid-project.** Compaction can lose details. A `SessionStart` hook with the
+  `compact` matcher puts critical context back, and a `PostModelSwitch` hook can repeat it when a
+  session moves to Opus 5.6. `/opus56-guard` sets both up.
+  ([source](https://code.claude.com/docs/en/hooks-guide), [source](https://code.claude.com/docs/en/hooks#postmodelswitch))
 - **Effort or thinking settings written as instructions.** Effort is the main control, levels are
   calibrated, and prompts are sensitive to exact words. Set effort with `/effort` instead.
   ([source](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices))
