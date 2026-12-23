@@ -28,11 +28,14 @@ without your yes.
 `skills/opus56-claudemd/hooks/` has two `PreToolUse` hooks with tests in `tests/test_hooks.py`:
 
 - `block-push-main.sh` blocks `git push` to `main` (or `PROTECTED_BRANCH`), including `+main`,
-  `HEAD:main`, `git -C` and a plain `git push` while on `main`.
-- `protect-env.sh` blocks edits and shell writes to `.env` files and leaves `.env.example` alone.
+  `HEAD:main`, `git -C`, `--all`, `--mirror`, and a plain `git push`, `git push origin HEAD` or
+  `@` while on `main`.
+- `protect-env.sh` blocks edits and shell writes to `.env` files (in any letter case), and leaves
+  `.env.example`, `.env.sample` and `.env.template` alone.
 
 Both need `jq`, and both block the call if `jq` is missing, so a rule never stops holding without
-notice. A hook sees only the command as written, so a determined script can still get around it.
+notice. A hook sees only the command as written, so a command wrapped in `bash -c` or a script can
+still get around it.
 
 ## Install by hand
 
