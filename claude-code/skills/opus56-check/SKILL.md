@@ -1,19 +1,22 @@
 ---
 name: opus56-check
-description: Checks whether this Claude Code setup is ready for Claude Opus 5.6 (version, model and saved effort), and offers to restore the effort level you had on Opus 5.5. Edits only after the user says yes.
+description: Finds out which effort Claude Opus 5.6 really uses in this Claude Code setup, checks the version and model, and offers to restore the effort level you had on Opus 5.5. Edits only after the user says yes.
 disable-model-invocation: true
 allowed-tools: Bash(claude --version) Read
 ---
 
-Check this machine's Claude Code setup for Claude Opus 5.6. Answer in the user's language.
+Check this machine's Claude Code setup for Claude Opus 5.6. Answer in the user's language, and open your answer with the effort Opus 5.6 really uses.
 
-1. Run `claude --version`. If it is older than 2.1.354, tell the user to run `claude update`: 2.1.354 added Opus 5.6, starts it at `medium` effort, and updated the `/claude-api` skill with migration and prompting guidance for it.
-2. Read `~/.claude/settings.json`, and `.claude/settings.json` and `.claude/settings.local.json` in the current project, where they exist.
-   - Report the `model` field, if any. `/model claude-opus-5-5` goes back to Opus 5.5.
-   - Report whether `modelSettings` has an `effortLevel` for `claude-opus-5-6`. A level saved for Opus 5.5 doesn't carry over, so Opus 5.6 starts at `medium`.
-   - A top-level `effortLevel` in `~/.claude/settings.json` is ignored for Opus 5.5 and newer. In project or local settings it still applies.
-3. If the `CLAUDE_CODE_EFFORT_LEVEL` environment variable is set, report it: it wins over `/effort`, `--effort` and settings.
-4. If `claude-opus-5-6` has no saved level but an earlier Opus does, offer to copy that level to `modelSettings` → `claude-opus-5-6` in `~/.claude/settings.json`. Show the file before and after, and write it only after the user says yes, keeping every other key. `max` can't be saved there: for `max`, the user runs `/effort max` in each session or sets `CLAUDE_CODE_EFFORT_LEVEL`.
-5. End with two short lists: what is fine, and what changed or is left for the user (`claude update`, `/model`, `/effort <level>`).
+1. Run `claude --version`. If it is older than 2.1.354, tell the user to run `claude update` and stop: 2.1.354 added Opus 5.6, starts it at `medium` effort, and updated the `/claude-api` skill with migration and prompting guidance for it.
+2. Work out the effort Opus 5.6 will use, in Claude Code's order, and name the source that decides it:
+   1. the `CLAUDE_CODE_EFFORT_LEVEL` environment variable;
+   2. a level picked in the session or `--effort` at launch (you can't see these: say so);
+   3. `modelSettings` → `claude-opus-5-6` → `effortLevel`, or a top-level `effortLevel`, in project or local settings (`.claude/settings.json`, `.claude/settings.local.json`);
+   4. `modelSettings` → `claude-opus-5-6` → `effortLevel` in `~/.claude/settings.json`. A top-level `effortLevel` there is ignored for Opus 5.5 and newer;
+   5. otherwise the default, `medium`.
+   Managed settings or an organization effort cap can also set or limit the level: mention it if you find one.
+3. Report the `model` field in each settings file. `/model claude-opus-5-5` goes back to Opus 5.5.
+4. If Opus 5.6 lands on `medium` only because the level saved for an earlier Opus didn't carry over, offer to copy that level to `modelSettings` → `claude-opus-5-6` in `~/.claude/settings.json`. Say that higher levels spend more tokens. If a top-level `effortLevel` in `~/.claude/settings.json` is being ignored, offer to remove it so it stops looking active. Show the file before and after, and write only after the user says yes, changing nothing else. `max` can't be saved in settings: for `max`, the user runs `/effort max` in each session or sets `CLAUDE_CODE_EFFORT_LEVEL`.
+5. End with what was fine, what changed, and what's left for the user (`claude update`, `/model`, `/effort`).
 
 Sources: https://code.claude.com/docs/en/changelog (2.1.354), https://code.claude.com/docs/en/model-config#adjust-effort-level, https://code.claude.com/docs/en/settings-reference#effortlevel, https://code.claude.com/docs/en/settings-reference#modelsettings
