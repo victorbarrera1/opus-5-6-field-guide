@@ -18,10 +18,21 @@ without your yes.
 | Command | What it does |
 | ------- | ------------ |
 | `/opus56-check` | Checks your version, model and the effort Opus 5.6 really uses, and offers to copy your Opus 5.5 level. |
-| `/opus56-claudemd [path]` | Reviews a CLAUDE.md, shows each change next to your text, and proposes a deny rule or hook for rules that must always hold. |
+| `/opus56-claudemd [path]` | Reviews a CLAUDE.md, shows each change next to your text, and installs a tested hook for each rule that must always hold. |
 | `/opus56-guard` | Adds hooks that repeat your key rules when the session switches to Opus 5.6 and after compaction. |
 | `/opus56-api-review [path]` | Finds Claude API settings that return a 400 or behave differently on Opus 5.6. Uses [opus-5-6-lint](https://github.com/victorbarrera1/opus-5-6-lint) if you have it. |
 | `/opus56-prompts [behavior or file]` | Matches a behavior in an API app to one of Anthropic's documented Opus 5.6 prompts. Uses [opus-5-6-prompt-kit](https://github.com/victorbarrera1/opus-5-6-prompt-kit) if you have it. |
+
+## Tested hooks
+
+`skills/opus56-claudemd/hooks/` has two `PreToolUse` hooks with tests in `tests/test_hooks.py`:
+
+- `block-push-main.sh` blocks `git push` to `main` (or `PROTECTED_BRANCH`), including `+main`,
+  `HEAD:main`, `git -C` and a plain `git push` while on `main`.
+- `protect-env.sh` blocks edits and shell writes to `.env` files and leaves `.env.example` alone.
+
+Both need `jq`, and both block the call if `jq` is missing, so a rule never stops holding without
+notice. A hook sees only the command as written, so a determined script can still get around it.
 
 ## Install by hand
 
