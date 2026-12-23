@@ -17,9 +17,15 @@ while IFS= read -r part; do
     echo "Blocked: pushing to ${BRANCH} is not allowed in this project. Push a feature branch instead." >&2
     exit 2
   fi
-  # No refspec (just options and maybe a remote): git pushes the current branch.
+  # --all and --mirror push every branch, the protected one included.
+  if printf ' %s' "$rest" | grep -Eq '[[:space:]]--(all|mirror)([[:space:]]|=)'; then
+    echo "Blocked: --all and --mirror also push ${BRANCH}, which is not allowed in this project." >&2
+    exit 2
+  fi
+  # No refspec, or HEAD or @ as the refspec: git pushes the current branch.
+  refs=$(printf '%s' "$rest" | tr ' ' '\n' | grep -vE '^(-.*)?$' | tail -n +2)
   args=$(printf '%s' "$rest" | tr ' ' '\n' | grep -vE '^(-.*)?$' | wc -l | tr -d ' ')
-  if [ "$args" -le 1 ]; then
+  if [ "$args" -le 1 ] || printf '%s\n' "$refs" | grep -Eq '^\+?(HEAD|@)$'; then
     dir=$(printf '%s' "$part" | sed -nE 's/.*git[[:space:]]+-C[[:space:]]+([^[:space:]]+).*/\1/p')
     current=$(git -C "${dir:-.}" symbolic-ref --short HEAD 2>/dev/null)
     if [ "$current" = "$BRANCH" ]; then
