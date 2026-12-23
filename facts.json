@@ -598,5 +598,29 @@
     "claim": "Thinking per request tends to drop as a conversation grows, so steer a late, hard turn from the prompt.",
     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#best-practices",
     "quote": "Thinking for each request tends to drop as a conversation grows, so steer a late, hard turn from the prompt."
+  },
+  {
+    "id": "F126",
+    "claim": "A PostModelSwitch hook runs after the session's model changes, including changes Claude Code makes on its own, and can give Claude model-specific guidance.",
+    "url": "https://code.claude.com/docs/en/hooks#postmodelswitch",
+    "quote": "Runs after the session's model changes. Use it to give Claude model-specific guidance without editing every CLAUDE.md"
+  },
+  {
+    "id": "F127",
+    "claim": "Plain-text output of a PostModelSwitch hook is added to Claude's context.",
+    "url": "https://code.claude.com/docs/en/hooks#exit-code-0",
+    "quote": "`UserPromptSubmit`, `UserPromptExpansion`, `SessionStart`, and `PostModelSwitch`**: Claude Code adds plain-text stdout as context that Claude can see and act on."
+  },
+  {
+    "id": "F128",
+    "claim": "Compaction can lose details; a SessionStart hook with the `compact` matcher re-injects critical context.",
+    "url": "https://code.claude.com/docs/en/hooks-guide",
+    "quote": "Use a `SessionStart` hook with a `compact` matcher to re-inject critical context after every compaction."
+  },
+  {
+    "id": "F129",
+    "claim": "You can edit `modelSettings` by hand to change or remove a saved effort level.",
+    "url": "https://code.claude.com/docs/en/settings-reference#modelsettings",
+    "quote": "Edit the key by hand to change or remove a level you saved."
   }
 ]

@@ -145,6 +145,10 @@ The model-specific prompts are for apps that call the API directly, not for Clau
 - Keep each CLAUDE.md under 200 lines. Longer files reduce adherence. [F121](https://code.claude.com/docs/en/memory)
 - Move multi-step procedures, and rules for one part of the codebase, into a skill or a path-scoped rule. [F122](https://code.claude.com/docs/en/memory)
 - Personal skills live in `~/.claude/skills/<skill-name>/SKILL.md` and work in all your projects on that machine. [F123](https://code.claude.com/docs/en/skills)
+- A saved effort level can be edited by hand in `modelSettings`, so you can copy your Opus 5.5 level to `claude-opus-5-6`. [F129](https://code.claude.com/docs/en/settings-reference#modelsettings)
+- A `PostModelSwitch` hook runs after the session's model changes, also when Claude Code changes it on its own. Use it to remind Claude of your key rules when a session moves to Opus 5.6. [F126](https://code.claude.com/docs/en/hooks#postmodelswitch)
+- Its plain-text output is added to Claude's context. [F127](https://code.claude.com/docs/en/hooks#exit-code-0)
+- Compaction can lose details. A `SessionStart` hook with the `compact` matcher puts critical context back after every compaction. [F128](https://code.claude.com/docs/en/hooks-guide)
 
 ## 13. Coming from Opus 5.5
 
