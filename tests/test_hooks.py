@@ -125,3 +125,15 @@ def test_bad_input_blocks():
         ["bash", str(HOOKS / "protect-env.sh")], input="not json", capture_output=True, text=True, check=False
     )
     assert result.returncode == 2
+
+
+def test_push_of_head_follows_current_branch(repo):
+    on_main = repo("main")
+    for command in ["git push origin HEAD", "git push -u origin HEAD", "git push origin @", "git push origin +HEAD"]:
+        assert bash(command, on_main) == 2, command
+    assert bash("git push -u origin HEAD", repo("feature/z")) == 0
+
+
+def test_push_all_and_mirror_are_blocked(repo):
+    assert bash("git push --all origin", repo("feature/x")) == 2
+    assert bash("git push --mirror backup", repo("feature/x")) == 2
