@@ -122,6 +122,6 @@ def test_env_reads_and_other_files_pass(command):
 
 def test_bad_input_blocks():
     result = subprocess.run(
-        ["bash", str(HOOKS / "protect-env.sh")], input="not json", capture_output=True, text=True
+        ["bash", str(HOOKS / "protect-env.sh")], input="not json", capture_output=True, text=True, check=False
     )
     assert result.returncode == 2
