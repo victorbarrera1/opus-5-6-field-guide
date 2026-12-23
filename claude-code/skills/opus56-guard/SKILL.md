@@ -9,8 +9,10 @@ Set up a rules reminder for the current project. Answer in the user's language.
 
 Why: a `PostModelSwitch` hook runs after the session's model changes, also when Claude Code changes it on its own, and its plain-text output is added to Claude's context. Compaction can lose details, and a `SessionStart` hook with the `compact` matcher puts them back. Both need Claude Code 2.1.251 or later.
 
-1. Read the project's CLAUDE.md files. Pick at most 10 rules that matter most, such as build and test commands, conventions and things never to do. Show the list and let the user add, remove or reword rules.
-2. Ask where to save the hooks: `.claude/settings.json` (shared with the team) or `.claude/settings.local.json` (only this user).
+It doesn't fire when a session starts on Opus 5.6: CLAUDE.md loads then anyway.
+
+1. Read `./CLAUDE.md`, `./.claude/CLAUDE.md` and `~/.claude/CLAUDE.md` as they are now, after any edits earlier in this conversation. Pick at most 10 rules that matter most, such as build and test commands, conventions and things never to do. Show the list and let the user add, remove or reword rules.
+2. Ask where to save the hooks: `.claude/settings.json` (shared with the team) or `.claude/settings.local.json` (only this user). If the user already chose earlier in this conversation, use that answer. With the local choice, suggest adding `.claude/opus56-reminder.md` to `.gitignore`.
 3. Show both changes, and write them only after the user says yes:
    - `.claude/opus56-reminder.md`: a first line "Key rules for this project, from CLAUDE.md:", then the confirmed rules.
    - In the chosen settings file, add these entries to `hooks`, keeping every key and hook already there:
@@ -28,6 +30,7 @@ Why: a `PostModelSwitch` hook runs after the session's model changes, also when 
      }
      ```
 4. Run `cat .claude/opus56-reminder.md` to show what Claude will receive, and check that the settings file is still valid JSON.
-5. Tell the user how to test it: open `/model`, press `s` on another model and then `s` on Opus 5.6 (both for this session only), then ask Claude which project rules it was just reminded of.
+5. Tell the user to update `.claude/opus56-reminder.md` when those rules change in CLAUDE.md, or run `/opus56-guard` again.
+6. Tell the user how to test it: open `/model`, press `s` on another model and then `s` on Opus 5.6 (both for this session only), then ask Claude which project rules it was just reminded of.
 
 Sources: https://code.claude.com/docs/en/hooks#postmodelswitch, https://code.claude.com/docs/en/hooks-guide
