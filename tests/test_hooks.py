@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-HOOKS = Path(__file__).resolve().parent.parent / "claude-code" / "hooks"
+HOOKS = Path(__file__).resolve().parent.parent / "claude-code" / "skills" / "opus56-claudemd" / "hooks"
 pytestmark = pytest.mark.skipif(
     shutil.which("jq") is None or shutil.which("bash") is None, reason="needs bash and jq"
 )
