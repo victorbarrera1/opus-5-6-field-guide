@@ -8,7 +8,8 @@ INPUT=$(cat)
 TOOL=$(printf '%s' "$INPUT" | jq -er '.tool_name // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
 
 protected() {
-  local name="${1##*/}"
+  local name
+  name=$(printf '%s' "${1##*/}" | tr '[:upper:]' '[:lower:]')
   case "$name" in
     .env.example|.env.sample|.env.template) return 1 ;;
     .env|.env.*) return 0 ;;
@@ -18,15 +19,27 @@ protected() {
 
 if [ "$TOOL" = "Bash" ]; then
   CMD=$(printf '%s' "$INPUT" | jq -er '.tool_input.command // ""') || exit 2
-  ENV='(^|[[:space:]/"'"'"'])\.env(\.[A-Za-z0-9_-]+)?([[:space:]"'"'"';&|)]|$)'
-  # Writes through redirection, tee, sed -i, cp, mv, rm or truncate.
-  if printf '%s' "$CMD" | grep -Eq ">>?[[:space:]]*[^[:space:]]*\.env(\.[A-Za-z0-9_-]+)?([[:space:]\"';&|)]|$)" \
-    || printf '%s' "$CMD" | grep -Eq "(^|[;&|[:space:]])(tee|sed[[:space:]]+-i|cp|mv|rm|truncate)([[:space:]][^;&|]*)?${ENV}"; then
-    if ! printf '%s' "$CMD" | grep -Eq '\.env\.(example|sample|template)([[:space:]]*$)'; then
+  END="([[:space:]\"';&|)]|$)"
+  NAME="\.env(\.[A-Za-z0-9_-]+)?"
+  # Check each part of a compound command on its own, ignoring case (.ENV on macOS is the same file).
+  while IFS= read -r part; do
+    # Drop the names that stay editable, then look for a write to what's left.
+    rest=$(printf '%s' "$part" | tr '[:upper:]' '[:lower:]' | sed -E 's/\.env\.(example|sample|template)//g')
+    if printf '%s' "$rest" | grep -Eiq ">>?[[:space:]]*[^[:space:]]*${NAME}${END}" \
+      || printf '%s' "$rest" | grep -Eiq "(^|[[:space:]])(tee|sed[[:space:]]+-i|mv|rm|truncate)([[:space:]][^;&|]*)?(^|[[:space:]/\"'])${NAME}${END}" \
+      || printf '%s' "$rest" | grep -Eiq "of=[^[:space:]]*${NAME}${END}"; then
       echo "Blocked: changing .env files is not allowed in this project. Ask the user to change it." >&2
       exit 2
     fi
-  fi
+    # cp and ln write to their last argument.
+    if printf '%s' "$part" | grep -Eq '^[[:space:]]*(cp|ln)[[:space:]]'; then
+      last=$(printf '%s' "$part" | sed -E 's/[[:space:]]+$//; s/.*[[:space:]]//; s/^["'"'"']//; s/["'"'"']$//')
+      if protected "$last"; then
+        echo "Blocked: changing .env files is not allowed in this project. Ask the user to change it." >&2
+        exit 2
+      fi
+    fi
+  done < <(printf '%s\n' "$CMD" | awk '{ gsub(/&&|\|\||;|\|/, "\n"); print }')
   exit 0
 fi
 
