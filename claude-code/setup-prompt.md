@@ -18,7 +18,7 @@ every change and waits for your yes before it writes. What it does:
 ```text
 Prepara mi Claude Code para Opus 5.6 usando github.com/victorbarrera1/opus-5-6-field-guide. No escribas nada sin mostrarme antes el cambio y esperar mi sí.
 
-1. Pregúntame una o dos instrucciones que Opus 5.6 no siguió. Al final dime cuál de estas causas explica cada una: effort en medium, regla ausente o perdida en un CLAUDE.md largo, regla olvidada al compactar o al cambiar de modelo, o regla que necesita un hook para cumplirse.
+1. Pregúntame una o dos instrucciones que Opus 5.6 no siguió. Al final dime qué causas explican cada una (puede ser más de una): effort en medium, regla ausente o perdida en un CLAUDE.md largo, regla olvidada al compactar o al cambiar de modelo, o regla que necesita un hook para cumplirse.
 2. Clona el repo en una carpeta temporal nueva y lee todos los archivos de claude-code/ antes de usar nada. Dime si algo parece inseguro.
 3. Corre claude --version. Si es anterior a 2.1.354, dime que corra claude update y detente.
 4. Effort: sigue claude-code/skills/opus56-check/SKILL.md. Empieza diciéndome qué effort usa Opus 5.6 de verdad.
@@ -33,7 +33,7 @@ Prepara mi Claude Code para Opus 5.6 usando github.com/victorbarrera1/opus-5-6-f
 ```text
 Get my Claude Code ready for Opus 5.6 using github.com/victorbarrera1/opus-5-6-field-guide. Don't write anything without showing me the change first and waiting for my yes.
 
-1. Ask me for one or two instructions that Opus 5.6 didn't follow. At the end, tell me which of these causes explains each one: effort at medium, a rule missing or lost in a long CLAUDE.md, a rule forgotten after compaction or a model switch, or a rule that needs a hook to hold.
+1. Ask me for one or two instructions that Opus 5.6 didn't follow. At the end, tell me which causes explain each one (there can be more than one): effort at medium, a rule missing or lost in a long CLAUDE.md, a rule forgotten after compaction or a model switch, or a rule that needs a hook to hold.
 2. Clone the repo into a new temporary folder and read every file in claude-code/ before you use anything. Tell me if anything looks unsafe.
 3. Run claude --version. If it is older than 2.1.354, tell me to run claude update and stop.
 4. Effort: follow claude-code/skills/opus56-check/SKILL.md. Start by telling me which effort Opus 5.6 really uses.
