@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- The setup prompt now starts from the instructions Opus 5.6 ignored and ends by naming their causes. It restores the effort saved for Opus 5.5, installs hooks for must-hold rules and repeats key rules after a model switch or compaction.
+- `/opus56-guard`: `PostModelSwitch` and `SessionStart` (`compact`) hooks that repeat the project's key rules.
+- Two tested `PreToolUse` hooks in `skills/opus56-claudemd/hooks/`: `block-push-main.sh` and `protect-env.sh`, with 36 tests.
+- Four facts (F126 to F129) on `PostModelSwitch`, compaction hooks and editing `modelSettings`.
+
+### Changed
+
+- `/opus56-check` opens with the effort Opus 5.6 really uses and offers to copy the Opus 5.5 level.
+- `/opus56-claudemd` installs and tests hooks instead of only suggesting them.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added
