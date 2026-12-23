@@ -1,6 +1,6 @@
 # opus-5-6-field-guide
 
-![Facts](https://img.shields.io/badge/facts-100%20sourced-blue)
+![Facts](https://img.shields.io/badge/facts-104%20sourced-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **How to use Claude Opus 5.6 well, with a source for every line.**
@@ -17,9 +17,9 @@ quote from that page, so anyone can check it.
 | File | What it is |
 | ---- | ---------- |
 | [GUIDE.md](GUIDE.md) | The guide: effort, `max_tokens`, requests that return a 400, structured outputs, tools, caching, long-running agents, prompts, refusals, platforms, Claude Code and moving from Opus 5.5 |
-| [SOURCES.md](SOURCES.md) | All 100 facts with their pages |
+| [SOURCES.md](SOURCES.md) | All 104 facts with their pages |
 | `facts.json` | Each fact with its URL and the exact quote from the page |
-| [claude-code/](claude-code/) | A setup prompt to paste into Claude Code, a CLAUDE.md checklist and four skills |
+| [claude-code/](claude-code/) | A setup prompt to paste into Claude Code, a CLAUDE.md checklist, five skills and two tested hooks |
 | `tools/check_guide.py` | Fails if a bullet has no source, cites an unknown fact, or links to the wrong page |
 | `tools/verify_sources.py` | Fetches every page and checks that each quote is still there |
 
@@ -54,14 +54,17 @@ Start with [section 13](GUIDE.md#13-coming-from-opus-55). Most of what changes r
 ## Use Claude Code? Paste this
 
 Copy one of the prompts in [claude-code/setup-prompt.md](claude-code/setup-prompt.md) into Claude
-Code. It reads every file first and tells you if anything looks unsafe, checks that you run
-version 2.1.354 or later, tells you which effort Opus 5.6 will use, reviews your CLAUDE.md
-without changing it until you say yes, and installs four skills:
+Code. It starts from the instructions Opus 5.6 ignored and ends by naming the cause of each. On
+the way it checks your version, tells you which effort Opus 5.6 really uses and offers to restore
+your Opus 5.5 level, installs tested hooks for the rules that must always hold, and repeats your
+key rules after a model switch or compaction. It shows every change and waits for your yes. It
+also installs five skills:
 
 | Command | What it does |
 | ------- | ------------ |
-| `/opus56-check` | Checks your version, model and saved effort for Opus 5.6. Read-only. |
-| `/opus56-claudemd` | Reviews a CLAUDE.md against Anthropic's guidance and shows each change next to your text. |
+| `/opus56-check` | Tells you the effort Opus 5.6 really uses and offers to restore your Opus 5.5 level. |
+| `/opus56-claudemd` | Reviews a CLAUDE.md and installs tested hooks for rules that must always hold. |
+| `/opus56-guard` | Repeats your key rules when a session switches to Opus 5.6 and after compaction. |
 | `/opus56-api-review` | Finds Claude API settings that return a 400 or behave differently on Opus 5.6. |
 | `/opus56-prompts` | Matches a behavior in an API app to one of Anthropic's documented prompts. |
 
