@@ -33,6 +33,6 @@ while IFS= read -r part; do
       exit 2
     fi
   fi
-done < <(printf '%s\n' "$CMD" | sed -E 's/(&&|\|\||;|\|)/\n/g')
+done < <(printf '%s\n' "$CMD" | awk '{ gsub(/&&|\|\||;|\|/, "\n"); print }')
 
 exit 0
