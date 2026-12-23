@@ -61,6 +61,7 @@ def test_setup_prompt_lists_every_step_in_both_languages():
             "5.",
             "6.",
             "7.",
+            "8.",
         ]
         assert "2.1.354" in block and "claude update" in block and "~/.claude/skills/" in block
 
