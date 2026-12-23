@@ -50,7 +50,7 @@ def test_kit_links_only_to_checked_pages_or_own_repos():
 
 def test_setup_prompt_lists_every_step_in_both_languages():
     text = (KIT / "setup-prompt.md").read_text(encoding="utf-8")
-    blocks = re.findall(r"```text\n(.*?)```", text, re.S)
+    blocks = re.findall(r"```text\n(.*?)```", text, re.DOTALL)
     assert len(blocks) == 2
     for block in blocks:
         assert [line[:2] for line in block.splitlines() if re.match(r"\d\. ", line)] == [
@@ -73,7 +73,7 @@ def test_setup_prompt_points_to_files_that_exist():
 
 def test_guard_hook_json_is_valid():
     text = (KIT / "skills" / "opus56-guard" / "SKILL.md").read_text(encoding="utf-8")
-    block = re.search(r"```json\n(.*?)```", text, re.S).group(1)
+    block = re.search(r"```json\n(.*?)```", text, re.DOTALL).group(1)
     hooks = json.loads(block)["hooks"]
     assert hooks["PostModelSwitch"][0]["matcher"] == "claude-opus-5-6"
     assert hooks["SessionStart"][0]["matcher"] == "compact"
