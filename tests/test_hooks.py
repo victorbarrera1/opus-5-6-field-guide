@@ -93,6 +93,7 @@ def env_bash(command: str) -> int:
 def test_env_files_are_protected_from_edits():
     assert env_edit("/app/.env") == 2
     assert env_edit("/app/.env.local") == 2
+    assert env_edit("/app/.ENV") == 2
     assert env_edit("/app/.env.example") == 0
     assert env_edit("/app/.envrc") == 0
     assert env_edit("/app/src/env.ts") == 0
@@ -107,6 +108,10 @@ def test_env_files_are_protected_from_edits():
         "rm .env",
         "tee .env < x",
         "echo x > app/.env.local",
+        "echo x > .env && touch .env.example",
+        "echo X > .ENV",
+        "dd if=/dev/zero of=.env count=1",
+        "ln -sf /tmp/x .env",
     ],
 )
 def test_env_writes_from_bash_are_blocked(command):
@@ -129,7 +134,12 @@ def test_bad_input_blocks():
 
 def test_push_of_head_follows_current_branch(repo):
     on_main = repo("main")
-    for command in ["git push origin HEAD", "git push -u origin HEAD", "git push origin @", "git push origin +HEAD"]:
+    for command in [
+        "git push origin HEAD",
+        "git push -u origin HEAD",
+        "git push origin @",
+        "git push origin +HEAD",
+    ]:
         assert bash(command, on_main) == 2, command
     assert bash("git push -u origin HEAD", repo("feature/z")) == 0
 
